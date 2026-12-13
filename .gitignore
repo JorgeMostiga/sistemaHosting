@@ -3,6 +3,8 @@
 .env
 .env.backup
 .env.production
+.env.local
+.env.staging
 .phpactor.json
 .phpunit.result.cache
 /.codex
@@ -18,6 +20,9 @@
 /public/fonts-manifest.dev.json
 /public/hot
 /public/storage
+/public/.user.ini
+# /public/uploads se ignora con su propio .gitignore (la estructura viaja al repo,
+# el contenido subido en producción no: avatares, etc.).
 /storage/*.key
 /storage/pail
 /vendor
@@ -25,3 +30,9 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Empaquetados y respaldos locales (nunca al repo)
+*.bak
+*.zip
+*.tar.gz
+/coverage

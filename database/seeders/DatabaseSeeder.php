@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class DatabaseSeeder extends Seeder
 {
@@ -12,14 +12,23 @@ class DatabaseSeeder extends Seeder
 
     /**
      * Seed the application's database.
+     * Idempotente: puede re-ejecutarse sin duplicar registros.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        DB::transaction(function () {
+            $this->call([
+                UserSeeder::class,
+                CategorySeeder::class,
+                TldSeeder::class,
+                HostingPlanSeeder::class,
+                VpsPlanSeeder::class,
+                DedicatedServerSeeder::class,
+                WebdevPackageSeeder::class,
+                SoftwareSystemSeeder::class,
+                ReviewSeeder::class,
+                DemoOrderSeeder::class,
+            ]);
+        });
     }
 }

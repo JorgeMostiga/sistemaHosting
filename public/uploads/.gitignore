@@ -1,0 +1,6 @@
+# Contenido subido en producción: jamás al repo (el deploy no debe pisarlo).
+*
+!.gitignore
+!avatars/
+avatars/*
+!avatars/.gitignore
